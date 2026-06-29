@@ -31,12 +31,16 @@ while current_url:
             clean_price = "".join(char for char in price if char.isdigit() or char == ".")
 
             instock_tag = product.find("p", class_="instock availability")
-            instock = instock_tag.text.strip() if instock_tag else "N/A"
+            if instock_tag:
+                raw_stock = instock_tag.text.strip().lower()
+                is_instock = "in stock" in raw_stock
+            else:
+                is_instock = False
 
             scraped_book.append({
                 "Title": title,
                 "Price": clean_price,
-                "Availability": instock
+                "Availability": is_instock
             })
 
         next_button = soup.find("li", class_="next")
